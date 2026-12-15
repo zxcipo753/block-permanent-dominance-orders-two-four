@@ -1,0 +1,43 @@
+{
+  "title": "Permanents of block permanents in orders two and four",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-16",
+  "publisher": "Zenodo",
+  "version": "1.0.0",
+  "language": "eng",
+  "creators": [
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669",
+      "affiliations": []
+    },
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485",
+      "affiliations": []
+    }
+  ],
+  "description": "<p>Let A be a complex Hermitian positive semidefinite matrix partitioned into square blocks of common order two or four. The permanent of A dominates the permanent of the matrix whose entries are the absolute values of the individual block permanents. This implies the signed block inequality for every number of blocks, with no restriction on Gram dimension or on correlations within the blocks. For order two and positive diagonal entries, equality in either comparison with the full permanent holds exactly when all off-diagonal blocks vanish.</p><p>The proof represents block permanents by inner products of split forms in Gaussian space. In degree four a uniform estimate for deletion ratios controls a comparison between a matching sum and a Gaussian bound on complementary sublists. In degree two a single covariance controls the integrals left by every matching. Entropy estimates and finite interval inequalities complete both comparisons. Combined with earlier packet inequalities and the subgroup reduction under its stated hypotheses, these theorems remove two of the remaining small-order block obstacles to Marcus’s and Lieb’s permanental inequalities.</p>",
+  "keywords": [
+    "Marcus block-permanent conjecture",
+    "Lieb's permanental dominance conjecture",
+    "positive semidefinite matrices",
+    "generalized matrix functions",
+    "Bargmann–Fock space",
+    "entropy",
+    "matchings"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.25216992",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25216165",
+      "relation": "references",
+      "scheme": "doi"
+    }
+  ]
+}

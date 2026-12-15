@@ -1,0 +1,330 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[width=162mm,height=244mm,headheight=15pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array,graphicx,microtype}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{23,60,89}
+\usepackage[colorlinks=true,allcolors=ink,bookmarksnumbered=true,
+ pdfauthor={Peiwei Wu and Qian Peng},
+ pdftitle={Permanents of block permanents in orders two and four}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\theoremstyle{definition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{plain}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\DeclareMathOperator{\per}{per}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\GM}{GM}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\texttt{#1}}}
+\newcommand{\zdoi}[1]{\doi{10.5281/zenodo.#1}}
+\newcommand{\absref}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\file}[1]{\texttt{\small #1}}
+\numberwithin{equation}{section}
+\setcounter{tocdepth}{2}
+\setcounter{secnumdepth}{2}
+\allowdisplaybreaks[2]
+\emergencystretch=1.8em
+\hyphenation{Antigravity}
+\raggedbottom
+\clubpenalty=7500
+\widowpenalty=7500
+\title{Permanents of block permanents\\[2pt] in orders two and four}
+\author{Peiwei Wu \and Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.}}
+\date{December 16, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let a complex Hermitian positive semidefinite matrix be partitioned into
+square blocks of a common order. For blocks of order two or four we prove
+that the permanent of the matrix dominates the permanent formed from
+the absolute values of the block permanents. The number of blocks, the
+Gram dimension and the correlations within each block are unrestricted.
+For pairs we also determine equality. The proof compares the entropy of
+a random permutation with the gain in the Gaussian norm of a product of
+split forms. In degree four we bound the cost of deleting a packet from
+any sublist. In degree two we use one covariance for the integrals left
+by all matchings. Both proofs use certified finite inequalities.
+Combined with earlier packet inequalities and the subgroup reduction
+under its stated hypotheses, these theorems remove two of the remaining
+small-order block obstacles to Marcus's and Lieb's permanental
+inequalities.
+\end{abstract}
+
+\section{The block inequality}\label{intro}
+Let $A$ be the Gram matrix of $ab$ vectors, listed in $b$ packets of
+$a$ vectors each. Write $A_{ij}$ for the cross Gram matrix of packets
+$i$ and $j$. The permanent
+$\per A=\sum_{\sigma\in S_{ab}}\prod_k A_{k,\sigma(k)}$
+includes the permutations carrying each packet onto a packet. Summing
+first within packets, their contribution is $\per[\per A_{ij}]$.
+The other terms can have either sign, even over the reals. Marcus asked
+whether their sum is always nonnegative
+\cite[Conjecture~9]{MM}. In the two orders considered here one can
+also remove the phases of the packet contributions before adding them.
+
+\begin{theorem}\label{main}
+Let $a\in\{2,4\}$ and $b\ge1$. If $A=(A_{ij})_{i,j=1}^b\succeq0$
+is complex Hermitian with $A_{ij}\in\mathbb C^{a\times a}$, then
+\begin{equation}\label{mainineq}
+ \per A\ \ge\ \per\bigl[\,|\per A_{ij}|\,\bigr]_{i,j=1}^b
+ \ \ge\ \per\bigl[\per A_{ij}\bigr]_{i,j=1}^b\ \ge\ 0 .
+\end{equation}
+The same assertion holds for Gram vectors in every $\mathbb C^d$, $d\ge1$.
+If $a=2$ and all diagonal entries of $A$ are positive, equality in
+the first inequality, or between $\per A$ and $\per[\per A_{ij}]$,
+holds exactly when $A_{ij}=0$ for all $i\ne j$.
+\end{theorem}
+
+We call the first comparison in \eqref{mainineq} the \emph{modulus}
+inequality and the comparison with $\per[\per A_{ij}]$ the
+\emph{signed} inequality. Absolute values are taken after the inner
+sums. For example, with three normalized packets and Gram entries
+$G_{ij}$ the cyclic contribution changes from
+$2\operatorname{Re}(G_{12}G_{23}G_{31})$ to
+$2|G_{12}G_{23}G_{31}|$. Even a positive semidefinite $G$ can have
+a negative cycle product. A real Gram matrix with diagonal one and
+all three off-diagonal entries $-1/2$ illustrates this. Multiplying
+each of the three corresponding linear forms by the same $a-1$
+orthogonal unit forms in new coordinates realizes this example in
+every packet degree. For $b=2$ the two comparisons coincide.
+
+\subsection{Prior results and the remaining case}
+The tensor inner product for permanents and the permanental analogue
+of Hadamard's inequality go back to Marcus and Newman \cite{MN}
+and Marcus \cite{M63,M64}. Lieb \cite[Corollaries 1 and 2]{Lieb}
+proved the product inequality across a cut and the two-packet
+comparison. See Wanless \cite[Conjectures 1 and 3]{Wan} for the
+distinction between the block problem and permanental dominance for
+characters. Pate \cite{Pate} treated real matrices for a fixed number
+of sufficiently large blocks. Tubbenhauer \cite[Theorem 1A.1]{Tub}
+proves the signed inequality for $b\le4$, for $b=5$ when $a\ge3$,
+and in a range containing $a\ge2\log_2 b$ for $b\ge2$.
+For the present problem the degree stays fixed as $b$ grows.
+
+The packet estimates of Peng and Wu \cite{Packets} give the modulus
+inequality for $a\ge5$ and all $b$, and for $a\ge3$ through seven
+packets. They give the signed comparison also for up to seven pairs.
+For the modulus comparison in degree two, their seven-pair argument
+assumes that the absolute inner product of the two unit roots in
+each pair is at most $759/1000$. At arbitrary length their sufficient
+conditions include $7b\ge12\operatorname{rank} A$ or, separately,
+internal overlaps in $[0,3/10]\cup\{1\}$. In degree four they obtain
+the comparison, for example, when each diagonal permanent after
+normalizing the roots is at least $12.5$. Theorem~\ref{main} removes
+all of these restrictions.
+
+One obstacle in passing from these results to arbitrarily many pairs
+is that two almost parallel roots give a quadratic with a small second
+singular value. Its contribution can be of the same order as the entire
+movement of that packet in the permutation sum. For quartics, bounds
+assuming small row sums need not apply when several packets are nearly
+identical. Related results treating diagonal $A_{ii}$ for $a\ge3$ or
+six blocks of order two \cite{PetDiagonal,PetSix} leave the simultaneous
+dependence on internal correlations and length in these small degrees.
+The ordinary immanant problem \cite{Sra,Kun} concerns $S_{ab}$ itself.
+A character bound for that group does not isolate the permutations
+preserving a specified partition.
+
+To state the consequence for arbitrary groups, let $K\le S_n$ and
+let $\chi$ be an irreducible character of $K$. Lieb's conjecture is
+\begin{equation}\label{lieb}
+ \frac1{\chi(1)}\sum_{\sigma\in K}\chi(\sigma)
+                 \prod_{k=1}^n A_{k,\sigma(k)}\le\per A
+ \qquad(A\succeq0).
+\end{equation}
+The left side is nonnegative by the isotypic projection formula applied
+to the tensor of the Gram vectors. The trivial character of
+$S_a\wr S_b$ gives exactly the signed comparison. More generally,
+for any subgroup of $S_b$ acting on the packets and any character
+inflated to its inverse image in the wreath product, the triangle
+inequality and $|\chi(\sigma)|\le\chi(1)$ bound the left side by the
+modulus sum in \eqref{mainineq}.
+
+\begin{corollary}\label{cubic}
+Under the hypotheses of Wu and Peng \cite[Theorem~1.1]{Master},
+\eqref{lieb} for all groups and characters is equivalent to
+\[
+ \per[\per A_{ij}]_{i,j=1}^b\le\per A
+ \qquad(a=3,\ b\ge8,\ A\succeq0).
+\]
+The same remaining test suffices for the inequality in Marcus's
+conjecture using only the packet bounds of \cite{Packets}.
+\end{corollary}
+\begin{proof}
+The subgroup reduction in \cite{Master} gives the equivalence with
+the three signed tests for $a=2,3,4$ and $b\ge8$. Apply
+Theorem~\ref{main} twice. For the block inequality alone, order one
+is an identity and \cite{Packets} covers the other orders and the
+smaller cubic counts. Necessity in both statements follows by
+specialization.
+\end{proof}
+
+The group implication imports the classification and finite catalogue
+hypotheses and the earlier representation and arithmetic inputs
+specified in \cite[\S1.2 and Appendix A]{Master}. These include
+results on solvable groups, primitive groups, imprimitive actions and
+the natural symmetric and alternating actions
+\cite{Solv,Prim,Tops,Natural}. None of those inputs is used in the
+proof of Theorem~\ref{main}. Corollary~\ref{cubic} concerns inequalities.
+It leaves the cubic comparison and the general equality question open.
+
+\subsection{Organization of the proof}
+Section~\ref{framework} fixes a single permutation law and explains the
+role of a shortest counterexample. Both proofs bound its log partition
+function by a sum over directed edges. The difficulty is to distribute a lower bound on the product norm
+over precisely those edges. In Section~\ref{quartic} we use a common random threshold
+to separate two estimates. Section~\ref{quadratic} retains both estimates
+at once by restoring whole quadratics in pairs. Each section gives its
+own reduction to bounded scalar problems, including the limits where a
+positive edge mass approaches zero. The final section identifies the
+parts of the proof that use computation.
+
+\begingroup
+\fontsize{9}{10.1}\selectfont
+\tableofcontents
+\endgroup
+\newpage
+\input{sec_framework.tex}
+\input{sec_a4_quartic.tex}
+\input{sec_a2_quadratic.tex}
+
+\section{Scope of the finite verification}\label{checks}
+The numerical inequalities have fixed dimension. The size of each
+cover is independent of the number of packets and the Gram dimension. In both degrees a trial parameter may come from an
+approximation. An acceptance test must bound a whole cell, including
+any part of its boundary assigned to that cell. Otherwise the cell
+must be subdivided or the calculation fails.
+
+\paragraph{Quartics.}
+The arithmetic of Sections~\ref{qdata}--\ref{qtree} proves the compact
+part of \eqref{q27}. The input consists of the movement table and twenty
+shape weights. Integer calculations regenerate the field and center
+bounds. The subdivision checks all \(592\) motion pairs, starting each
+with \(400\) ordered pairs of shape labels. Separate tests check the
+algebraic bounds for the deletion estimate, the frame, matching and
+projection estimates, the retained Gaussian correction and the scalar
+bounds in the three limiting regions. The additional transport and
+cut tests in the distribution are auxiliary. Their movement thresholds
+are unnecessary for the proof.
+
+\paragraph{Quadratics.}
+The finite inputs include the split-divisor polynomials, the endpoint
+and path inequalities, and the 56 logarithmic supports.
+Sections~\ref{agauss} and \ref{aedges} specify the row and edge covers.
+The two ranges for the Gaussian estimates meet at \(m=.001\).
+The positive integration rule in the upper range is composite
+five-point Gauss--Legendre quadrature. Its algebraic identities and
+the bounds on its nodes and weights are checked separately. A
+degree-six Laguerre identity checked by the driver is auxiliary.
+Finite examples of map probabilities, conditional entropies and
+cofactors check the conventions used in the analytic arguments.
+
+The following counts describe the quadratic subdivision. Each total
+includes the boxes excluded by geometric constraints. For example,
+the second row comprises \(737\) exclusions and \(605\,645\) positive
+quadrature tests. Every accepted tangent in that row was enclosed
+again using the directed series of Section~\ref{aarith}.
+\begin{center}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Domain & Terminal boxes & Maximum depth \\
+\midrule
+Gaussian rows, \(0<m\le .001\) & \(73\,431\) & 27 \\
+Gaussian rows, \(.001\le m\le .080\) & \(606\,382\) & 25 \\
+Two active endpoints & \(425\,016\) & 26 \\
+One active and one passive endpoint & \(1\,243\,720\) & 41 \\
+Two passive endpoints & \(131\,849\) & 37 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Dependence on the computation.}
+The programs use integer and rational arithmetic and the directed
+binary64 estimates described in Sections~\ref{qtree} and \ref{aarith}.
+The computations establish the indicated finite inequalities. The
+passage from Gaussian norms and permutation laws to those inequalities,
+the limiting arguments, and the return to the matrix theorem are
+mathematical proofs. The programs neither formalize these implications
+nor verify the external premises of Corollary~\ref{cubic}.
+
+\section*{Author contributions and use of AI}
+Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. An AI assistant (Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\begin{thebibliography}{99}
+\small\raggedright
+\bibitem{Kun} D.~Kunisky, Lieb's permanental dominance conjecture for
+immanants, preprint (2026).
+\href{https://hexagonmath.org/2612.02081}{Hexagon 2612.02081}.
+
+\bibitem{Lieb} E.~H.~Lieb, Proofs of some conjectures on permanents,
+\emph{J. Math. Mech.} \textbf{16} (1966), no.~2, 127--134.
+
+\bibitem{M63} M.~Marcus, The permanent analogue of the Hadamard
+determinant theorem, \emph{Bull. Amer. Math. Soc.} \textbf{69}
+(1963), no.~4, 494--496.
+
+\bibitem{M64} M.~Marcus, The Hadamard theorem for permanents,
+\emph{Proc. Amer. Math. Soc.} \textbf{15} (1964), no.~6, 967--973.
+
+\bibitem{MM} M.~Marcus and H.~Minc, Permanents,
+\emph{Amer. Math. Monthly} \textbf{72} (1965), no.~6, 577--591.
+
+\bibitem{MN} M.~Marcus and M.~Newman, Inequalities for the permanent
+function, \emph{Ann. of Math.} (2) \textbf{75} (1962), no.~1, 47--62.
+
+\bibitem{Pate} T.~H.~Pate, Inequalities relating groups of diagonal
+products in a Gram matrix, \emph{Linear Multilinear Algebra}
+\textbf{11} (1982), no.~1, 1--17.
+
+\bibitem{Solv} Q.~Peng and P.~Wu, Lieb's permanental dominance
+conjecture for all solvable subgroups of symmetric groups, preprint
+(2026). \zdoi{25150400}.
+
+\bibitem{Packets} Q.~Peng and P.~Wu, Packet inequalities and subgroup
+reductions for Lieb's permanental dominance conjecture, preprint
+(2026). \zdoi{25216992}.
+
+\bibitem{Natural} Q.~Peng and P.~Wu, Permanental dominance for all
+irreducible characters of the symmetric and alternating groups,
+preprint (2026). \zdoi{25154940}.
+
+\bibitem{PetSix} S.~Petkov, Complete unconditional resolution of Marcus's
+block-permanent conjecture at order six via a three-channel multi-bend
+walled-Brauer decomposition and exact rational \(LDL^T\) certificates,
+preprint (2026). \href{https://hexagonmath.org/2612.01617}{Hexagon 2612.01617}.
+
+\bibitem{PetDiagonal} S.~Petkov, Strong modulus Marcus block-permanent
+inequality for all block counts with diagonal blocks of size at least
+three, and an all-rank generalization of Chollet's conjecture, preprint
+(2026). \href{https://hexagonmath.org/2612.01991}{Hexagon 2612.01991}.
+
+\bibitem{Sra} S.~Sra, Lieb's permanental dominance conjecture for ordinary
+immanants, preprint (2026). \absref{2612.21528}.
+
+\bibitem{Tub} D.~Tubbenhauer, Positivity in symmetric webs and block
+permanents, preprint (2026). \absref{2611.22058}.
+
+\bibitem{Wan} I.~M.~Wanless, Lieb's permanental dominance conjecture,
+in \emph{The Physics and Mathematics of Elliott Lieb}, vol.~2,
+EMS Press, Berlin, 2022, 501--516. \doi{10.4171/90-2/48}.
+
+\bibitem{Prim} P.~Wu and Q.~Peng, All-character permanental dominance
+for every non-giant primitive permutation group, preprint (2026).
+\zdoi{25216263}.
+
+\bibitem{Master} P.~Wu and Q.~Peng, Reducing Lieb's permanental dominance
+conjecture to signed block permanents of orders two, three and four,
+preprint (2026). \zdoi{25216165}.
+
+\bibitem{Tops} P.~Wu and Q.~Peng, Unconditional permanental dominance
+for imprimitive groups with non-giant primitive tops, preprint (2026).
+\zdoi{25150859}.
+
+\bibitem{Zhang} T.~Zhang, A solution to Chollet's permanent conjecture,
+preprint (2026). \absref{2612.07595}.
+\end{thebibliography}
+\end{document}
+

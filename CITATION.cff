@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+message: "Please cite the mathematical manuscript using the preferred citation below."
+title: "Permanents of block permanents in orders two and four"
+version: "1.0.0"
+date-released: 2026-12-16
+authors:
+  - family-names: Wu
+    given-names: Peiwei
+    orcid: "https://orcid.org/0009-0008-3096-1669"
+  - family-names: Peng
+    given-names: Qian
+    email: qianpeng@student.unimelb.edu.au
+    orcid: "https://orcid.org/0009-0009-2486-2485"
+keywords:
+  - permanent
+  - positive semidefinite matrices
+  - generalized matrix functions
+  - Gaussian polynomials
+  - entropy
+  - matchings
+preferred-citation:
+  type: unpublished
+  title: "Permanents of block permanents in orders two and four"
+  authors:
+    - family-names: Wu
+      given-names: Peiwei
+      orcid: "https://orcid.org/0009-0008-3096-1669"
+    - family-names: Peng
+      given-names: Qian
+      email: qianpeng@student.unimelb.edu.au
+      orcid: "https://orcid.org/0009-0009-2486-2485"
+  year: 2026
+  month: 12
+  notes: "Preprint, December 16, 2026."
