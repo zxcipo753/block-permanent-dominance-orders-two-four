@@ -83,8 +83,8 @@ struct Bound {
     double upper() const { return up(value+error); }
 };
 
-inline Bound rounded(double value,double width) {
-    return {value,width+0x1p-47*(std::abs(value)+width)+tiny};
+inline Bound rounded(double value,double width,double allowance=tiny) {
+    return {value,width+0x1p-47*(std::abs(value)+width)+allowance};
 }
 
 inline Bound operator-(Bound arg) { return {-arg.value,arg.error}; }
@@ -94,10 +94,22 @@ inline Bound operator*(Bound left,Bound right) {
     return rounded(left.value*right.value,(std::abs(left.value)+left.error)*right.error+std::abs(right.value)*left.error);
 }
 inline Bound operator/(Bound left,Bound right) {
-    double denom=std::abs(right.value)-right.error;
-    if (!(denom>0x1p-500)) throw std::runtime_error("division range");
-    double ratio=left.value/right.value;
-    return rounded(ratio,(left.error+std::abs(ratio)*right.error)/denom);
+    constexpr double limit=0x1p-500;
+    const double magnitude=std::abs(right.value);
+    const double denom=magnitude-right.error;
+    // If the exact gap just exceeds the limit it can round to the limit.
+    // In that case magnitude-limit is exact (Sterbenz's lemma).
+    if (!(left.error>=0 && right.error>=0 && std::isfinite(magnitude) &&
+          (denom>limit || (denom==limit && magnitude<=2*limit &&
+                           magnitude-limit>right.error))))
+        throw std::runtime_error("division range");
+    const double ratio=left.value/right.value;
+    const double width=(left.error+std::abs(ratio)*right.error)/denom;
+    // A lost numerator ulp of 2^-1074 can grow to 2^-574 on division.
+    const Bound result=rounded(ratio,width,0x1p-550);
+    if (!std::isfinite(result.value) || !std::isfinite(result.error))
+        throw std::runtime_error("nonfinite quotient ball");
+    return result;
 }
 inline Bound operator*(Bound left,double right) { return left*Bound(right); }
 inline Bound operator*(double left,Bound right) { return Bound(left)*right; }

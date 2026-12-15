@@ -62,7 +62,7 @@ struct Trial {
                         attempt++;
                         try {
                             double test=holder->test(src,dst);
-                            if (test>=0) { linear++;continue; }
+                            if (isfinite(test) && test>=0) { linear++;continue; }
                             gap=max(gap,test);
                         } catch (const runtime_error &) { broad=true; }
                     }

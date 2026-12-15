@@ -1,8 +1,13 @@
 cff-version: 1.2.0
 message: "Please cite the mathematical manuscript using the preferred citation below."
 title: "Permanents of block permanents in orders two and four"
-version: "1.0.0"
+version: "1.1.0"
 date-released: 2026-12-16
+repository-code: "https://github.com/zxcipo753/block-permanent-dominance-orders-two-four"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25241513"
+    description: "Persistent Zenodo archive of the manuscript and finite verification."
 authors:
   - family-names: Wu
     given-names: Peiwei
@@ -31,4 +36,25 @@ preferred-citation:
       orcid: "https://orcid.org/0009-0009-2486-2485"
   year: 2026
   month: 12
-  notes: "Preprint, December 16, 2026."
+  doi: "10.5281/zenodo.25241513"
+  url: "https://github.com/zxcipo753/block-permanent-dominance-orders-two-four"
+  notes: "Preprint, December 16, 2026. The DOI identifies the Zenodo archive."
+references:
+  - type: unpublished
+    title: "Packet inequalities and subgroup reductions for Lieb's permanental dominance conjecture"
+    authors:
+      - family-names: Peng
+        given-names: Qian
+      - family-names: Wu
+        given-names: Peiwei
+    year: 2026
+    doi: "10.5281/zenodo.25216992"
+  - type: unpublished
+    title: "Reducing Lieb's permanental dominance conjecture to signed block permanents of orders two, three and four"
+    authors:
+      - family-names: Wu
+        given-names: Peiwei
+      - family-names: Peng
+        given-names: Qian
+    year: 2026
+    doi: "10.5281/zenodo.25216165"

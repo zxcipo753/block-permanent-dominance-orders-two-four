@@ -3,8 +3,9 @@ Take a shortest failure of the modulus comparison in degree four.
 Our goal is to compare two sums with the same edge weights. Write
 \(p_i=1-f_i\), \(h_{ij}=\Pr(\pi(i)=j)\) for \(i\ne j\),
 \(\delta_{ij}=f_{\{i,j\}}\) and \(s_i=P_i^{1/4}\).
-We also write \(z_{ij}=\delta_{ij}\) for the joint fixation probability. Only pairs of positive contact occur in
-arrow sums. Order their ends, for purposes of evaluation only, by
+We also write \(z_{ij}=\delta_{ij}\) for the joint fixation probability.
+In arrow sums and edge prices we use only \(g_{ij}>0\), equivalently
+\(h_{ij}>0\) by the transposition term. Order their ends, for purposes of evaluation only, by
 \(p=p_i\ge q=p_j\), and put
 \[
  \begin{aligned}
@@ -69,57 +70,65 @@ If \(c_{ij}\) denotes the normalized cofactor, then
  c_{ij}=\langle A_i,A_j+B_j\rangle=\langle B_i,A_j+B_j\rangle .
 \]
 
-The squared norm of \(A_j+B_j\) is at most one. Bessel's inequality
-gives \(c_{ij}^2\le e_i f_i/(e_i+f_i)\le p_i f_i\) by monotonicity
-in \(e_i\). In particular \(c_{ij}\le1/2\).
+The squared norm of \(A_j+B_j\) is at most one. If \(e_i=0\), as at
+an isolated site, \(A_i=0\) and hence \(c_{ij}=0\). Otherwise \(e_i\)
+and \(f_i\) are both positive, the latter by the identity term.
+Bessel's inequality gives \(c_{ij}^2(1/e_i+1/f_i)\le1\).
+In either case \(c_{ij}^2\le e_i f_i/(e_i+f_i)\le p_i f_i\) by
+monotonicity in \(e_i\). In particular \(c_{ij}\le1/2\).
 The Gram matrix of \((A_j+B_j)/\sqrt2\) has the desired off-diagonal
 entries and diagonal at most one half. Increasing that diagonal to
 one half preserves positivity. It also works
 when the closing edge has weight zero.
 
-For a positive edge let \(t,r\) be the parts of \(h\) on odd and even
-cycles respectively. Write \(x_{ij}\) for the probability of \(i\)
-fixed and \(j\) even, and \(F_{ij}\) for the probability both are even.
+For a positive edge let \(t\) and \(t_{\rm ev}=h-t\) be the parts of
+\(h\) on odd and even cycles, respectively. Write \(\chi_{ij}\) for
+the probability of \(i\) fixed and \(j\) even, and \(F^{\rm ev}_{ij}\)
+for the probability both are even. The squared cofactor is \(x=(h/g)^2\).
 In the inner product of the two up-shifts only coordinates containing
 both indices contribute. In that of the down- and up-shifts the common
 coordinates omit the first and contain the second. Thus Cauchy gives
 \[
- t^2\le g^2 x_{ij}x_{ji},\qquad r^2\le g^2 z F_{ij}.
+ t^2\le g^2 \chi_{ij}\chi_{ji},\qquad t_{\rm ev}^2\le g^2 z F^{\rm ev}_{ij}.
 \]
 
 The union of the two opposite odd arrows has mass \(2t\) and is
-disjoint from the latter event. Hence \(F_{ij}\le m-2t\),
+disjoint from the latter event. Hence \(F^{\rm ev}_{ij}\le m-2t\),
 \(m=p+q-1+z\). These give the share interval before \eqref{q31} by solving the
-quadratic in \(t/h\). Disjointness of \(F_{ij}\) and the event for
-\(x_{ji}\) gives \eqref{q31} at \(i\) and similarly at \(j\).
+quadratic in \(t/h\). The events counted by \(F^{\rm ev}_{ij}\) and
+\(\chi_{ji}\) are disjoint. This gives \eqref{q31} at \(i\) and
+similarly at \(j\).
 
 For the row price, form the same vectors on deleting \(i\), with the
-new permanent normalization. Put \(a_j=g_{ij}\) and
+new permanent normalization. In this calculation all neighbor
+indices run over \(j\ne i\) with \(a_j=g_{ij}>0\). Then
+\(h_{ij}\ge a_j^2z_{ij}>0\), and zero contacts contribute nothing to
 \(V=\sum_j a_j(A_j+B_j)\). Inserting \(i\) on the open path or in a
 transposition gives, with \(p=p_i,f=1-p\),
 \[
  \begin{aligned}
- f\|V\|^2&=2p+\sum_j a_j^2(x_{ij}-z_{ij}),\\
+ f\|V\|^2&=2p+\sum_j a_j^2(\chi_{ij}-z_{ij}),\\
  f\langle B_j,V\rangle&=h_{ij}/a_j,\\
- f\langle A_j,V\rangle&=h_{ij}/a_j+a_j(x_{ij}-z_{ij}).
+ f\langle A_j,V\rangle&=h_{ij}/a_j+a_j(\chi_{ij}-z_{ij}).
  \end{aligned}
 \]
 
 Indeed the off-diagonal terms in the first identity are twice the
 cofactors times the two incident weights. The diagonal uses
-\(x_{ij}+z_{ij}\) in place of twice the transposition fixation factor.
-The squared norms of \(B_j,A_j\) are \(z_{ij}/f,x_{ij}/f\).
+\(\chi_{ij}+z_{ij}\) in place of twice the transposition fixation factor.
+The squared norms of \(B_j,A_j\) are \(z_{ij}/f,\chi_{ij}/f\).
 Projecting onto these orthogonal directions and dividing by \(h\)
-gives, for \(b=g^2x_{ij}/h\),
+gives, for \(b=g^2\chi_{ij}/h\),
 \[
- 1/d+(1-d+b)^2/b\le(2p+\sum_l a_l^2(x_{il}-z_{il}))/h.
+ 1/d+(1-d+b)^2/b\le(2p+\sum_l a_l^2(\chi_{il}-z_{il}))/h.
 \]
 
+If \(b=0\) then \(A_j=0\) and the last inner product forces \(d=1\).
+Omit that projection and take its quotient to be zero.
 Minimize the left side over \(0\le b\le d(f-z)/z\). The minimizer is
 the smaller of the upper endpoint and \(1-d\). Multiply by \(h^2/p\)
-and sum. Using \(x_{ij}\le f-z\) in the sum on the right gives exactly
-the parity price in Section~\ref{qrows}. If a direction has zero norm its
-numerator vanishes and the corresponding quotient is zero.
+and sum. Using \(\chi_{ij}\le f-z\) in the sum on the right gives
+exactly the parity price in Section~\ref{qrows}.
 
 For the switching bound consider two independent weighted perfect
 matchings of the row and column vertices. Their superposition is a union
@@ -144,7 +153,9 @@ unchanged and the open minor becomes \((1-d)\sqrt{x}\). This yields
 \((1-(2-d)h)z-fv\ge-(1-d)^2x\), the lower bound in \eqref{q35}.
 
 \subsection{A bound for every deletion ratio}\label{qdel}
-For a four-by-four matrix \(B\) the column estimate is
+For a four-by-four matrix \(B\) the column inequality of Carlen,
+Lieb and Loss \cite{CLL}, followed by the arithmetic--geometric mean
+inequality, gives
 \[
  |\per B|\le(24/16)\prod_r\|B_{:r}\|\le(24/256)\|B\|_F^4 .
 \]
@@ -797,9 +808,10 @@ nonnegative array certifies the whole box by nonnegativity of the basis.
 
 \subsubsection*{Two simultaneous row budgets}
 
-In a shortest modulus failure, fix a center \(i\), and keep neighbors
-\(j\) with \(p_j\le.46\). For \(b\ge0\) fixed throughout the row put
-\(\theta_j=p_j/(1-2p_j)\) and \(V_j=U_{ij}-(e_{ij}-11)g_{ij}^2/4\).
+In a shortest modulus failure, fix a center \(i\). In the unweighted
+sum below keep only \(j\ne i\) with \(g_{ij}>0\) and \(p_j\le.46\).
+For \(b\ge0\) fixed throughout the row put
+\(\theta_j=p_j/(1-2p_j)\) and \(V_j=U_{ij}-(X_{ij}-11g_{ij}^2)/4\).
 Then
 \begin{equation}\label{q23}
  \sum_j \frac{[(2bV_j-b^2)/3-2\theta_j]_+}{16-2\theta_j}\le1 .
@@ -872,7 +884,10 @@ Use just the first term at \(d=1\). We claim that \(E\) increases weakly with \(
 In this formula \(E_{ij}\) denotes the price at an edge, distinct
 from the individual exchanges \(E_k\) in \eqref{basicexchange}.
 
-For each oriented simple cycle \(c\) of length at least two let
+We apply the random-order entropy method of Radhakrishnan
+\cite{Radhakrishnan} and Anari and Rezaei \cite{AR} to cycle
+indicators. This choice lets us retain the probability of joint
+fixation. For each oriented simple cycle \(c\) of length at least two let
 \(m_c\) be its occurrence probability, and \(f_c\) the joint fixation
 probability of its vertices. The indicator vector determines the
 permutation. Reveal its entries in increasing order of independent
@@ -1489,7 +1504,7 @@ would occur together with positive probability. Each connected
 component of the conflict graph is therefore a clique, for which \eqref{qL}
 is equality by direct expansion. The minimum cannot be negative.
 
-For each edge choose independently a ratio \(r_e\) in
+For each edge with \(h_e>0\) choose independently a ratio \(r_e\) in
 \([0,\min(2.35,W_*/h_e)]\), with \(W_*\) from \eqref{q22}, and use
 \(B_e=2h_e r_e\). This satisfies the hypothesis of \eqref{qL} since
 \(b_i+b_j\le 9.4\). Replace \(J_2(x)=J(2x)\) by a supporting line
@@ -1531,7 +1546,7 @@ One may replace \(M^0\) in the last bound by
       +a[L_{ij}+hw-p\beta_i-q\beta_j]_+.
 \end{equation}
 
-To see this take marginals \(x_{ij}=ha\) on the positive final
+To see this take matching marginals \(\mu_{ij}=ha\) on the positive final
 brackets and zero otherwise. The vertex sums are at most one. Inside
 any odd set of size \(l\ge3\) the sum is at most
 \(\tfrac12 l(l-1)/l\) by concavity of \(r/(1+r)\) on the \(l-1\)
@@ -1542,7 +1557,7 @@ For completeness, double the graph and add edges between copies with
 weights equal to the vertex deficits. Every degree is one, and every
 odd cut has weight at least one. For sets \(A,B\) in the two copies,
 the original cut weights sum to at least the cut of their symmetric
-difference \(S\). Adding the deficits gives \(|S|-2x(E(S))\).
+difference \(S\). Adding the deficits gives \(|S|-2\mu(E(S))\).
 Such weights are mixtures of perfect matchings. Induct on the even
 number of vertices at extreme points of the degree and odd-cut
 polytope. If a tight odd cut has both sides of size at least three,
@@ -1557,10 +1572,10 @@ edges than vertices, hence is a cycle. An even cycle admits alternating
 perturbations. An odd component violates its own cut condition. This
 proves the assertion upon restriction to one copy.
 
-Write \(c_i=\sum_j x_{ij}\) on the sublist. Pay \(2L_{ij}\) for each
+Write \(c_i=\sum_j \mu_{ij}\) on the sublist. Pay \(2L_{ij}\) for each
 chosen pair and use the residual estimate with \(w\) on unmatched
 vertices, by supermultiplicativity. Both ends are unmatched with
-probability at least \(1-c_i-c_j+x_{ij}\). At each vertex
+probability at least \(1-c_i-c_j+\mu_{ij}\). At each vertex
 \[
  c_i\sum_j h_{ij}w_{ij}\le c_i p_i\beta_i+
                                   \sum_j h_{ij}(w_{ij}-\beta_i)_+.
@@ -1701,7 +1716,7 @@ This trial price is no more than \(1.0425\), below both positive
 values of \(\beta\) by \(\log(1+y)\ge y/(1+y)\). Thus \eqref{qM} retains it and
 \((1-A(p))M\ge1.04d\).
 
-Write \(s=\log r,\ t=\log(p/q)\ge0\). The positive part before the
+Write \(s=\log r=\log(x/(pq)),\ t=\log(p/q)\ge0\). The positive part before the
 two power deductions is at least
 \[
  \frac{.02999\cdot.98}{3.9}(p+q)d^{-.3}x^{-.65}z^{.3}
@@ -2221,19 +2236,66 @@ binary trial and prices use the following separate enclosures.
   (at most 42 elementary roundings on any term, bounded by the sum of
   absolute terms). Scaling by a power of two is exact. The multiplicative
   allowance \(2^{-40}\) covers all these errors.
-\item \file{Bound} carries a midpoint and absolute error. Products propagate
-  \((|a|+r)s+|b|r\). Quotients propagate
-  \((r+|a/b|s)/(|b|-s)\). The log error uses \(r/(a-r)\), the square
+\item \file{Bound} carries a midpoint and absolute error. Products of
+  \(a\pm r,b\pm s\) propagate \((|a|+r)s+|b|r\).
+  The log error uses \(r/(a-r)\), the square
   root \(r/\sqrt a\), and the exponential \(2r\) in relative units
   for \(r<1/4\), in addition to the function evaluation errors. These
   formulae use at most ten rounded operations on nonnegative error
-  terms. Subtraction for a positive denominator has relative error
-  at most \(u\) for a normal result. \file{rounded} adds \(2^{-47}\) times
-  the sum of the absolute midpoint and propagated error, plus
-  \(2^{-900}\). The division guard requires a denominator above
-  \(2^{-500}\). All quantities on which the log and square root errors
-  are used are normal. The small absolute allowance also covers
-  subnormal errors in intermediate products.
+  terms. The log and root arguments used here are normal.
+  For these operations \file{rounded} adds \(2^{-47}\) times the sum
+  of the absolute midpoint and propagated error, plus \(2^{-900}\).
+  A quotient needs a larger absolute allowance because the divisor
+  can amplify an error in the numerator. For instance, if
+  \(a=2^{-1040}, r=0, b=2^{-498}, s=2^{-538}\), the product
+  \(|a/b|s=2^{-1080}\) rounds to zero, yet the upper endpoint
+  exceeds \(a/b\) by \(2^{-582}/(1-2^{-40})\).
+\item For division write \(D=|b|-s\), \(L=2^{-500}\), and use
+  \(\mathrm{fl}\) for rounding to nearest. The guard tests \(D>L\).
+  If \(\widehat D=\mathrm{fl}(D)=L\) and \(L\le |b|\le2L\), compare
+  the exact difference \(|b|-L\) with \(s\) by Sterbenz's lemma.
+  For \(|b|>2L\) the equality \(\widehat D=L\) implies \(D=L\), since then
+  \(s\ge |b|/2\) and the original subtraction is exact.
+  The code rejects nonfinite quotient midpoints or radii. For a
+  returned ball, put
+  \[
+    q=\mathrm{fl}(a/b),\qquad
+    W=\frac{r+|q|s}{D},\qquad
+    w=\mathrm{fl}\left(
+       \frac{\mathrm{fl}(r+\mathrm{fl}(|q|s))}{\widehat D}\right).
+  \]
+  For \(|x-a|\le r,\ |y-b|\le s\), subtracting \(qy\) from \(x\)
+  gives
+  \[
+    |x/y-q|\le W+\frac{|b|}{D}|a/b-q|.
+  \]
+  Put \(u=2^{-53}\), \(\epsilon=2^{-1074}\). Every finite rounding has error at
+  most \(u\) times the exact magnitude plus \(\epsilon\), even for
+  subnormal results. Thus \(|a/b-q|\le2u|q|+2\epsilon\).
+  Since \(s\) and \(|b|>s\) are binary64, \(D\) is at least the gap from
+  \(|b|\) to its predecessor, so \(|b|/D\le2^{53}\).
+  Also \(|q||b|/D=|q|+|q|s/D\le |q|+W\).
+
+  For the three roundings in \(w\), use
+  \(L\le\widehat D\le(1+u)D\). The first two absolute errors can
+  each grow by at most \(1/L\). Consequently
+  \[
+    w\ge\frac{(1-u)^3}{1+u}W-2\epsilon/L-\epsilon
+       \ge (1-4u)W-3\cdot2^{-574}.
+  \]
+  Thus \(W\le(1+5u)w+4\cdot2^{-574}\), while the midpoint error
+  after amplification is at most \(2u(|q|+W)+2^{54}\epsilon\).
+  Together these give \(|x/y-q|\le w+8u(|q|+w)+2^{-570}\).
+  The computed radius is \(w+64u(|q|+w)+2^{-550}\), rounded at
+  each operation as written. Applying the same lower estimate
+  to its four roundings gives at least
+  \[
+    (1-u)^2 w+64u(1-u)^4(|q|+w)+(1-u)2^{-550}-4\epsilon
+    \ \ge\ w+60u(|q|+w)+2^{-551}.
+  \]
+  This proves enclosure without a normality assumption on the
+  numerator or the quotient. Scalar divisions of balls and the
+  reciprocals used for affine division use this same rule.
 \item The affine radius is the sum of absolute slopes and the uniform
   error, enlarged by a relative \(2^{-47}\) and \(2^{-900}\). For a
   sum, difference or scalar multiple add \(2^{-45}\) times the sum of

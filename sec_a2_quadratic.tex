@@ -30,9 +30,12 @@ roots, and \(C_i\) for its symmetric coefficient matrix. Thus
 
 Put \(w_{ij}=|G_{ij}|\) off the diagonal and \(w_{ii}=0\).
 Then \(G_{ij}=\tr(C_i^*C_j)\) and \(Z=\per(I+w)\).
-Assume a shortest failure and put \(m_i=\Pr(\pi(i)\ne i)\). The two-fix probability is now
-\(f=\delta_{ij}\), and \(z_{ij}=w_{ij}^2 f\) denotes a transposition.
-We reserve \(h_{ij}\) for residual arrows after path exposure.
+Assume a shortest failure and put \(m_i=\Pr(\pi(i)\ne i)\). For
+\(i\ne j\) write \(\delta_{ij}=f_{\{i,j\}}\) for the probability
+of two fixes. In this section \(z_{ij}=w_{ij}^2\delta_{ij}\) is the
+transposition probability. In Section~\ref{quartic} the same letter
+denoted joint fixation. After exposing the paths we use \(h_{ij}\)
+for residual arrows.
 Rephase the roots so that \(u_i^*v_i=g_i\ge0\). Their normalized sum and difference, with a phase
 change on the second axis, give the Takagi representation
 \[
@@ -343,6 +346,8 @@ maximum bisection depth 24 after the initial mesh. This proves \eqref{div1} and
 
 \subsection{Pair restrictions and the decomposition into paths}\label{abase}
 Set \(L_{ij}=4\tr(C_iC_i^*C_jC_j^*)\), \(E_{ij}=L_{ij}+w_{ij}^2\).
+On a specified pair abbreviate \(f=\delta=\delta_{ij}=f_{\{i,j\}}\)
+and \(z=z_{ij}\).
 Normal ordering gives \(R_{ij}=1+E_{ij}\). The two Takagi coefficients of each \(C_i\)
 have sum of squares one. With \(O_{ab}\) the squared overlaps of its axes with those of
 \(C_j\), the triangle inequality gives \(w_{ij}\le\sum p_{ia}p_{jb}O_{ab}\). Since
@@ -473,6 +478,34 @@ h_{ij}\log g_{ij}\) now gives
 
 This is a single comparison on the full law. It does not apply a row-movement threshold to a conditional sublist.
 
+The following table distinguishes the local uses of five symbols in
+the path, matching and row estimates.
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}l p{.88\linewidth}@{}}
+\toprule
+Symbol & Meaning in each part of the proof \\
+\midrule
+\(h\) & Arrow mass for the law under study in Sections~\ref{aent}--\ref{aentnum},
+path mass on high--low edges in Section~\ref{acost}, residual mass
+in Section~\ref{amap} and on residual edges. In Section~\ref{agauss}
+the scalar \(h\) is the weak share of exposure. \\
+\(z\) & Transposition mass \(z_{ij}\) on an edge, weak weight \(q^2\)
+in Section~\ref{amatch}, slope parameter \(z_i\) in the active profile
+of Section~\ref{arows}. \\
+\(B\) & Return charge at a high vertex in Section~\ref{aprom},
+cut charge at a low vertex in \eqref{a3} and \eqref{a24}, weak-axis
+coefficient in Section~\ref{amatch}. \\
+\(C\) & Packet matrix \(C_i\) at the outset, entropy function \(C_m\)
+in Section~\ref{aent}, row balance \(C_i\) in Section~\ref{apassive}
+and balance per unit residual mass in \eqref{a27}. \\
+\(u\) & Path arrows \(u_{ij}\) with row sum \(U_i\), normalized
+field slope \(u=\rho_i/\sqrt{m_i}\) in \eqref{a27}. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
 \subsection{Entropy under inversion symmetry}\label{aent}
 This estimate is applied to the permutation of high path endpoints in
 Section~\ref{aprom}. In this subsection all movements, arrows, fixes and transpositions
@@ -541,6 +574,9 @@ the following three steps.
 
 \subsubsection*{Predicting a row in uniform random order}
 
+We use Radhakrishnan's random-order argument \cite{Radhakrishnan}
+in the weighted setting of Anari and Rezaei \cite{AR}. We keep the
+diagonal column separate to account for fixes and immediate returns.
 Give the rows independent uniform reveal times. The entropy chain rule bounds the joint
 entropy above by the expected total log loss of any sequential predictor, averaged over
 this order. At row \(i\) take as first predictor the marginal row restricted to the
@@ -771,7 +807,9 @@ The file \file{verify\_information.py} gives regression checks for the posterior
 channel and permutation laws. The general entropy statement is analytic.
 
 \subsection{Compressing paths to their high endpoints}\label{aprom}
-Use the inversion-invariant positive permutation law of Section~\ref{minimal}. The
+Use the inversion-invariant permutation law of Section~\ref{minimal}.
+It assigns positive mass to the identity. Other permutations may have
+zero probability. The
 assumptions on each pair are \(z_{ij}\le\delta_{ij}\), \(\delta_{ij}+3z_{ij}\le1\),
 where \(\delta\) denotes two fixes and \(z\) denotes a transposition. They hold at a
 shortest failure, including zero contacts. Write \(\mathcal
@@ -865,8 +903,9 @@ resulting upper bound after subtracting \(\mathcal E(u)\) is
 
 Here and only here \(h\) is the compressed hollow table, \(x=h_{ij}/p_i\), \(d=\tilde
 z_{ij}/h_{ij}\), and a tilde denotes an endpoint-law quantity. All \(J\) terms use this
-law. Omit zero-mass terms. On \(p_i\ge.084\) use \emph{cert/promote.inc} in
-\eqref{entE2}, with the bilinear interpolation convention of Section~\ref{aent}. Below
+law. Omit zero-mass terms. On \(p_i\ge.084\) use \file{cert/promote.inc} in
+\eqref{entE2}, interpolating in both movement and fraction as in
+Section~\ref{aentnum} under \emph{Row contributions}. Below
 .084 use zero for both free functions in \eqref{entE2}.
 
 Let \(p=p_i\le q=p_j\) along a compressed edge of mass \(h\) and let \(b_{ij}=b_{ji}\)
@@ -1221,12 +1260,12 @@ Let \(W=I+w\) be symmetric with positive unit diagonal and nonnegative off-diago
 entries. Consider the permutation law with weights from \(W\). Fix a set \(H\), let
 \(L=H^c\), and expose all cycles meeting \(H\), including the trivial cycles there.
 Write \(P\) for this information. The remaining available set \(D\subset L\) carries
-the permanent law of \(W_D\). Write \(h_{ij}\) in this note for the unconditional
+the permanent law of \(W_D\). Write \(h_{ij}\) for the unconditional
 probability of the directed arrow \(i\to j\) on a cycle contained in \(L\) of length at
 least two. Thus this \(h\) is the arrow probability in Section~\ref{acof}. Use
 \[
  r_i=\sum_j h_{ij},\qquad
- \delta_{ij}=\Pr(i,j\text{ both fixed}),\qquad z_{ij}=w_{ij}^2\delta_{ij}.
+ \delta_{ij}=f_{\{i,j\}}=\Pr(i,j\text{ both fixed}),\qquad z_{ij}=w_{ij}^2\delta_{ij}.
 \]
 
 In particular \(z\) is the actual transposition probability for \(i,j\in L\).
@@ -2124,7 +2163,9 @@ Order the endpoints \(m=m_i\le M=m_j\) of a positive residual edge. Put
 \]
 
 In this subsection \(\beta\) denotes a fraction, separate from a support slope. Write
-\(\delta=f=1-M-(1-j)m,\ 0\le j\le1\), using the two marginal fix probabilities. We have \(f\ge .56\). The identities
+\(\delta=f=f_{\{i,j\}}=1-M-(1-\zeta)m\), where \(\zeta m\) is the
+probability that both endpoints move. Thus \(0\le\zeta\le1\) and
+\(f\ge .56\). The identities
 \[
  Y=wf/\sqrt{mM},\quad z=Y^2mM/f,\quad 2h-z=Y(Y+2X)mM/f
 \]
@@ -2134,8 +2175,8 @@ inequality in Section~\ref{acof}, \eqref{cofR1}, to give the following constrain
 \begin{equation}\label{a6}
  \begin{aligned}
  Y&\le f/\sqrt{eM(2.125 f-1.125(1-m))},\\
- S:=Y(Y+2X)&\le V=j f/M,\\
- X&\le l=\sqrt{(1-j)(1-jm/M)},\\
+ S:=Y(Y+2X)&\le V=\zeta f/M,\\
+ X&\le l=\sqrt{(1-\zeta)(1-\zeta m/M)},\\
  X^2&\le (t-MS/f)(T-mS/f).
  \end{aligned}
 \end{equation}
@@ -2220,7 +2261,7 @@ which decreases. Hence take the two interval endpoints and, if in the interval, 
 first stationary value \(1+.54+\log(d_0-.54)\). At an endpoint of one the bound tends
 to infinity if \(d_0>b\). Otherwise the box must be split. A very negative sentinel in
 that case prevents acceptance.
-\item The remaining variable \(j\) also ranges over \([0,1]\). For an interval box use
+\item The remaining variable \(\zeta\) also ranges over \([0,1]\). For an interval box use
 upper \(t,T\) first, then take the lower \(k\) of \eqref{a7}, the upper \(l,V\) in
 \eqref{a6}, and the upper first bound there. For the latter substitute lower \(f,m,M\),
 since differentiation in \(f\) gives the sign of \(2.125 f-2.25(1-m)\), nonpositive
@@ -2828,7 +2869,15 @@ choices in the maximum defining \(k_i\).
 
 At an active row use the entry for \(m_i,q_i/\sqrt{m_i},q_i\) of \file{profiles.dat}.
 Denote its values by \(z,\eta,\xi,c,V,G,S_+,B_-,D_-\), with vertex indices suppressed.
-These five last letters denote rate bounds only. Use
+The last five entries are nonnegative rate targets. For every profile
+the code in \file{profiles.hpp} checks that
+\[
+ 1.88\le z\le2.4,\qquad \eta\ge0,\qquad
+ \min(V,G,S_+,B_-,D_-)\ge0 .
+\]
+In particular \(z\) here is distinct from the transposition mass
+\(z_{ij}\) and from the weak weight \(z_{\rm w}=q^2\).
+Use
 \[
  (k,u_0^2,Z^0)=
  \begin{cases}
@@ -3002,7 +3051,8 @@ affected by changing \(u\) are
 \]
 
 The same expression applies to the direct estimate at \(t=0\) with \(\alpha+tP=1\). For
-\(\sigma\ge3\) these decrease in \(u\in[.5,u_0]\), since \(u(3-u)>1\) on
+\(\sigma\ge3\) these decrease in \(u\in[.5,u_0]\), since the profile
+bound \(z\le2.4\) gives \(u_0\le\sqrt{2.4/.545}\) and \(u(3-u)>1\) on
 \([.5,\sqrt{2.4/.545}]\). Thus the interpolation down to .5 cannot hurt. For
 \(\sigma\ge\sigma_0\) choose the symbol found at \(\sigma_0\) with the same \(h\). Use
 \(u=.5\sigma_0/\sigma\). The product \(u\sigma\) is constant, and the log derivative of
@@ -3353,19 +3403,19 @@ Order the endpoints by \(0<m\le M<.22\). Use \(t,T\) for their residual fraction
 sum. Write \(h,w\) for the residual arrow and contact, and introduce
 \[
  \begin{gathered}
- x=\frac w{\sqrt m},\quad f=1-M-(1-j)m,\quad
- E=1-m-\tfrac{17}8 M+\tfrac{17}8 jm,\\
+ x=\frac w{\sqrt m},\quad f=1-M-(1-\zeta)m,\quad
+ E=1-m-\tfrac{17}8 M+\tfrac{17}8 \zeta m,\\
  Y=\frac{f x}{\sqrt M},\quad
  \rho=X+Y=\frac h{w\sqrt{mM}},\quad R=\sqrt{tT}.
  \end{gathered}
 \]
 
-Then \(jm\) is the probability of both endpoints moving. By \eqref{a6} of Section~\ref{ageo}, with \(H_0=x^2 f,\ c_0=2x\sqrt M\),
+Then \(\zeta m\) is the probability of both endpoints moving. By \eqref{a6} of Section~\ref{ageo}, with \(H_0=x^2 f,\ c_0=2x\sqrt M\),
 \begin{equation}\label{aE1}
  \begin{gathered}
- 0\le j\le1,\quad E>0,\quad 3x^2 E\le1,\quad
- X\ge0,\quad X\le\sqrt{(1-j)(1-jr)},\\
- H_0+c_0X\le J_*=\min(j,t,T/r),\qquad
+ 0\le\zeta\le1,\quad E>0,\quad 3x^2 E\le1,\quad
+ X\ge0,\quad X\le\sqrt{(1-\zeta)(1-\zeta r)},\\
+ H_0+c_0X\le J_*=\min(\zeta,t,T/r),\qquad
  X^2\le(t-H_0-c_0X)(T-rH_0-rc_0X),\\
  h/m=x\sqrt M\,\rho=H_0+c_0X/2.
  \end{gathered}
@@ -3548,8 +3598,8 @@ is never used as a finite upper cap in the certified parabola bound.
 
 Start with every ordered pair of entries in the profile table whose movement intervals
 can meet \(m\le M\). With \(m,M\le.080\) we have \(E\ge.75\), so \eqref{aE1} gives
-\(x<.71\). The seven coordinates are \(m,M,Q_1,Q_2,x,j,v\) with \(Q_i=q_i/\sqrt{m_i}\),
-\(0\le j\le1\), \(0\le v\le2.5\). Enforce \(M=x^2v^2\) by intersecting intervals. For
+\(x<.71\). The seven coordinates are \(m,M,Q_1,Q_2,x,\zeta,v\) with \(Q_i=q_i/\sqrt{m_i}\),
+\(0\le\zeta\le1\), \(0\le v\le2.5\). Enforce \(M=x^2v^2\) by intersecting intervals. For
 \(X\) use \eqref{aE1}, and also
 \[
  X\le\frac{1-(1+r)H_0/2}{1+(1+r)x\sqrt M},
@@ -3578,7 +3628,7 @@ no lower cutoff.
 
 The two passive regions are \([.036,.080)\) with path fraction at least .40, and
 \([.080,.22)\) with any path fraction. Use both orders with every active entry. The
-coordinates in \file{mixed\_dual.hpp} are \(m,M\), passive path fraction, \(j\), \(x\),
+coordinates in \file{mixed\_dual.hpp} are \(m,M\), passive path fraction, \(\zeta\), \(x\),
 passive \(q\), active \(Q\). Now \(E\ge.4525\), so \(0\le x\le.87\) suffices. Keep the
 larger passive residual fraction allowed by the interval for \eqref{aE1} and use one at
 the active endpoint. The extra \(X\) bound, for any positive trial \(s\), is
@@ -3606,7 +3656,7 @@ active weak coefficient when the first vertex is active.
 
 \file{passive.cpp} uses \eqref{a13} of Section~\ref{apassive} on the three ordered
 pairs of the two passive regions. The other four coordinates are their path fractions,
-\(j\), and \(o=\min(O_{-+},O_{+-})\). The lower endpoint of \(o\) supplies a common
+\(\zeta\), and \(o=\min(O_{-+},O_{+-})\). The lower endpoint of \(o\) supplies a common
 lower bound for the two angular credits and three iterations of the strong coefficient
 bound in \eqref{a14}. The upper endpoint supplies the weaker energy constraint in
 \eqref{a14}. The code uses \eqref{a6}--\eqref{a7} for \(Y_0,W_*\), then
@@ -3744,10 +3794,18 @@ the padding used for all five components. No assumption on the precision of a tr
 enters that check.
 
 \subsection{Conclusion and equality for pairs}\label{aend}
-The proofs of the compact-domain bounds, the angular linear optimization and all
-boundary reductions are in Section~\ref{aedges}. These three checks include all
-residual arrows of the original law. When that table is empty, \eqref{a24} and the high
-and zero-residual estimates already suffice. In either case summing \eqref{a29} gives
+The covers in Section~\ref{aedges} prove \eqref{a13} for two passive
+ends, \eqref{a34} for two active ends and \eqref{a35} for one of each.
+Thus every positive residual arrow satisfies \eqref{a29}. Starting
+from the matching sum \eqref{a19}, combine the path and row estimates
+and the edge comparisons in \eqref{a24}--\eqref{a35}. More explicitly,
+multiply \eqref{a29} by \(h_{ij}/2\) and sum over directed arrows.
+The left side pays the residual entropy bound \eqref{aM3}, the row
+terms sum to \(\sum_{i:r_i>0}r_i C_i\), and the angular terms have
+nonpositive sum by \eqref{a28}. The last two terms use the reserved
+pressure and the matching gain \eqref{a26}. If there are no residual
+arrows, \eqref{a24} and the high and zero-residual row bounds alone
+suffice. In both cases we obtain
 \[
  \log(R/Z)\ge .00003\sum_{i\in H}m_i\ge0 .
 \]
@@ -3776,7 +3834,8 @@ that every first derivative of \(\prod_{k\ne i}Q_k\) along a nonzero Takagi axis
 the sum of its factor degrees. Hence each remaining root is orthogonal to the span of
 the two roots at \(i\). Remove this packet and repeat on the remaining equality.
 
-If any packets remain with all \(m_i>0\), the argument \eqref{a24}--\eqref{a35} still
+If any packets remain with all \(m_i>0\), the argument from
+\eqref{a19}, \eqref{a13} and \eqref{a24}--\eqref{a35} still
 applies. It uses only the weak versions of the two pair bounds, as is explicit in
 \eqref{aE1}, \eqref{aE4} of Section~\ref{aedges} and \eqref{aP5} of the compression
 lemma in Section~\ref{aprom}. In this case there is a strict gain already in the empty
@@ -3792,7 +3851,12 @@ direction of positive growth. The empty matching has coefficient one, so this st
 inequality persists in the sum before the matching entropy estimate. Consequently
 \(\log(R/Z)>0\), a contradiction.
 
-Equality in the \emph{second} comparison alone holds precisely when every nonzero cycle
+Finally, \(R=N\) implies \(R=Z\) by \(R\ge Z\ge N\), and vanishing
+off-diagonal blocks give \(R=Z=N\) by factorization. This proves both
+equality assertions of Theorem~\ref{main}.
+
+On the same nonzero-root list, equality \(Z=N\) in the \emph{second}
+comparison alone holds precisely when every nonzero cycle
 product of the packet Gram matrix is positive real. The positive identity term forces
 all nonzero summands to have phase one, and a single cycle with all other indices fixed
 tests each such product. Equivalently one may rephase the packets so all their inner

@@ -51,15 +51,20 @@ The terms of order $\deg F$ give the right side. In particular
 $1\le P_i\le a!$, the upper bound following by expansion, and
 $R_{S\cup T}\ge R_S R_T$ for disjoint sets.
 
-We will also need the sizes of the individual exchanges. For two lists
-$u,v$ put $B=[u_r^*v_s]$ and let $u_I,v_J$ now stand for products
-of linear forms. The contribution to the permanent of their joint Gram
-matrix with $k$ matches crossing in each direction is
+To separate the individual exchanges we use the symmetric-product
+identity of Neuberger and Pate \cite{Neuberger,Pate08}. Here is its
+form for split polynomials. For two lists $u,v$ put $B=[u_r^*v_s]$
+and let $u_I,v_J$ stand for the products of the corresponding linear
+forms. For $0\le k\le\min(|u|,|v|)$ the contribution to the joint
+Gram permanent with $k$ matches crossing in each direction is
 \begin{equation}\label{exchange}
  \|T_k\|_{\rm HS}^2,\qquad
  T_k=\sum_{|I|=|J|=k}\per B[I,J]\,
                   |v_{J^c}\rangle\langle u_{I^c}|.
 \end{equation}
+Writing $\mathcal H_j$ for the space of homogeneous forms of degree
+$j$, we have $T_k\colon\mathcal H_{|u|-k}\to\mathcal H_{|v|-k}$.
+Each outer product sends $H$ to $v_{J^c}\langle u_{I^c},H\rangle$.
 In the square, the two inner products sum the remaining within-list
 bijections by \eqref{pairing}. When the lists are two packets,
 $\tr T_k=\binom ak\per B$ by Laplace expansion and
@@ -101,10 +106,17 @@ $0\log0=0$. Our upper estimates start from
 \begin{equation}\label{entropy}
  \log Z=H(\pi)+\sum_{i\ne j}\Pr(\pi(i)=j)\log g_{ij},
 \end{equation}
-with zero masses omitted. Lower estimates use the elementary inequality
-$\log\mathbb E_{\gamma}F\ge\mathbb E_\nu\log F-
-D(\nu\Vert\gamma)$ for $F\ge0$, by Jensen after the change of density.
-Here $D$ denotes relative entropy. For a circular complex Gaussian
+with zero masses omitted. For lower estimates let $\nu\ll\gamma$ be
+probability measures with density $\rho=d\nu/d\gamma$. Suppose
+$F\ge0$ is $\gamma$-integrable and $\log F,\log\rho\in L^1(\nu)$.
+Jensen's inequality applied to $F/\rho$ on $\{\rho>0\}$ gives
+\[
+ \log\mathbb E_\gamma F\ge\log\mathbb E_\nu(F/\rho)
+ \ge\mathbb E_\nu\log F-D(\nu\Vert\gamma),\qquad
+ D(\nu\Vert\gamma)=\mathbb E_\nu\log\rho .
+\]
+The bound is trivial if $\mathbb E_\nu\log F=-\infty$ and the
+relative entropy is finite. For a circular complex Gaussian
 of covariance $T\succ0$ relative to the standard law this cost is
 $\tr(T-I-\log T)$ by direct integration. All finite decimals used
 as bounds are rational unless a binary representation is specified.

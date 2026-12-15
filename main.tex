@@ -43,8 +43,9 @@ the absolute values of the block permanents. The number of blocks, the
 Gram dimension and the correlations within each block are unrestricted.
 For pairs we also determine equality. The proof compares the entropy of
 a random permutation with the gain in the Gaussian norm of a product of
-split forms. In degree four we bound the cost of deleting a packet from
-any sublist. In degree two we use one covariance for the integrals left
+split forms. In degree four we bound the cost of deleting a packet
+uniformly over all restrictions of a hypothetical shortest failure.
+In degree two we use one covariance for the integrals left
 by all matchings. Both proofs use certified finite inequalities.
 Combined with earlier packet inequalities and the subgroup reduction
 under its stated hypotheses, these theorems remove two of the remaining
@@ -95,7 +96,10 @@ The tensor inner product for permanents and the permanental analogue
 of Hadamard's inequality go back to Marcus and Newman \cite{MN}
 and Marcus \cite{M63,M64}. Lieb \cite[Corollaries 1 and 2]{Lieb}
 proved the product inequality across a cut and the two-packet
-comparison. See Wanless \cite[Conjectures 1 and 3]{Wan} for the
+comparison. The symmetric-product identity of Neuberger and Pate
+\cite{Neuberger,Pate08} separates the contributions by the number
+of vectors exchanged across the cut. See Wanless
+\cite[Conjectures 1 and 3]{Wan} for the
 distinction between the block problem and permanental dominance for
 characters. Pate \cite{Pate} treated real matrices for a fixed number
 of sufficiently large blocks. Tubbenhauer \cite[Theorem 1A.1]{Tub}
@@ -113,14 +117,19 @@ conditions include $7b\ge12\operatorname{rank} A$ or, separately,
 internal overlaps in $[0,3/10]\cup\{1\}$. In degree four they obtain
 the comparison, for example, when each diagonal permanent after
 normalizing the roots is at least $12.5$. Theorem~\ref{main} removes
-all of these restrictions.
+all of these restrictions in orders two and four.
 
 One obstacle in passing from these results to arbitrarily many pairs
 is that two almost parallel roots give a quadratic with a small second
 singular value. Its contribution can be of the same order as the entire
 movement of that packet in the permutation sum. For quartics, bounds
 assuming small row sums need not apply when several packets are nearly
-identical. Related results treating diagonal $A_{ii}$ for $a\ge3$ or
+identical. We use the column inequality of Carlen, Lieb and Loss
+\cite{CLL} to control contacts with a common packet. In both degrees
+we adapt the random-order entropy method \cite{Radhakrishnan,AR}
+to retain information about fixed packets and short cycles.
+
+Related results treating diagonal $A_{ii}$ for $a\ge3$ or
 six blocks of order two \cite{PetDiagonal,PetSix} leave the simultaneous
 dependence on internal correlations and length in these small degrees.
 The ordinary immanant problem \cite{Sra,Kun} concerns $S_{ab}$ itself.
@@ -144,29 +153,36 @@ modulus sum in \eqref{mainineq}.
 
 \begin{corollary}\label{cubic}
 Under the hypotheses of Wu and Peng \cite[Theorem~1.1]{Master},
-\eqref{lieb} for all groups and characters is equivalent to
+\eqref{lieb} for every \(n\), \(K\le S_n\) and irreducible complex
+character of \(K\) is equivalent to the signed equal-block test
 \[
  \per[\per A_{ij}]_{i,j=1}^b\le\per A
  \qquad(a=3,\ b\ge8,\ A\succeq0).
 \]
-The same remaining test suffices for the inequality in Marcus's
-conjecture using only the packet bounds of \cite{Packets}.
+By Theorem~\ref{main} together with the earlier packet bounds of
+\cite{Packets}, the same test suffices for Marcus's signed equal-block
+inequality without any group-theoretic hypotheses.
 \end{corollary}
 \begin{proof}
 The subgroup reduction in \cite{Master} gives the equivalence with
 the three signed tests for $a=2,3,4$ and $b\ge8$. Apply
-Theorem~\ref{main} twice. For the block inequality alone, order one
-is an identity and \cite{Packets} covers the other orders and the
-smaller cubic counts. Necessity in both statements follows by
-specialization.
+Theorem~\ref{main} in orders two and four. For Marcus's signed
+equal-block inequality, order one is an identity. Theorem~\ref{main}
+covers orders two and four for every block count, while \cite{Packets}
+covers orders at least five and the smaller cubic counts. Necessity
+follows by specialization, using the trivial wreath-product character
+in the group assertion.
 \end{proof}
 
-The group implication imports the classification and finite catalogue
-hypotheses and the earlier representation and arithmetic inputs
-specified in \cite[\S1.2 and Appendix A]{Master}. These include
-results on solvable groups, primitive groups, imprimitive actions and
-the natural symmetric and alternating actions
-\cite{Solv,Prim,Tops,Natural}. None of those inputs is used in the
+Sufficiency for arbitrary groups imports the classification results
+and the catalogue completeness and identification assumptions of
+\cite[\S1.2 and Appendix A]{Master}. These concern primitive solvable
+actions below degree \(512\), non-giant primitive actions through
+degree \(531\), and primitive tops through degree \(450\)
+\cite{Solv,Prim,Tops}. The same source specifies the kernel
+hypotheses in the imprimitive transfer and the character estimates
+and external computations for the natural symmetric and alternating
+actions \cite{Natural}. None of those inputs is used in the
 proof of Theorem~\ref{main}. Corollary~\ref{cubic} concerns inequalities.
 It leaves the cubic comparison and the general equality question open.
 
@@ -190,23 +206,70 @@ parts of the proof that use computation.
 \input{sec_a4_quartic.tex}
 \input{sec_a2_quadratic.tex}
 
+\newpage
 \section{Scope of the finite verification}\label{checks}
-The numerical inequalities have fixed dimension. The size of each
-cover is independent of the number of packets and the Gram dimension. In both degrees a trial parameter may come from an
-approximation. An acceptance test must bound a whole cell, including
-any part of its boundary assigned to that cell. Otherwise the cell
-must be subdivided or the calculation fails.
+The project has a \href{https://github.com/zxcipo753/block-permanent-dominance-orders-two-four}{GitHub repository}
+and a permanent Zenodo archive \doi{10.5281/zenodo.25241513}.
+The source tables, checkers and transcripts for this proof accompany
+the manuscript. To identify them, match the SHA-256 digest of
+\file{verify/SHA256SUMS} below, then check the files against that manifest.
+\begin{center}
+\texttt{\small 0ffb9775a0945cf3fa42f075f731a3406b168477bd327a570c695ad7c7e629ce}
+\end{center}
+The covers are independent of the number of packets and the Gram
+dimension. Approximate trials are allowed, but acceptance requires a
+bound on a whole cell, including its assigned boundary. Otherwise the
+checker must subdivide or report failure.
+
+In the table, I denotes directed integer bounds, Q exact rationals
+or rational intervals, and B outward binary64 enclosures. B assumes
+round-to-nearest with ties to even, gradual underflow and correctly
+rounded basic operations and square root, without contraction,
+reassociation or fast math. The integer C++ checks trap signed
+overflow. We give filenames within each tree. Embedded inputs are
+constants or polynomials in the checker itself.
+
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.285\linewidth}
+ >{\raggedright\arraybackslash\ttfamily}p{.302\linewidth}
+ >{\raggedright\arraybackslash\ttfamily}p{.286\linewidth}l@{}}
+\toprule
+Assertion & \normalfont\footnotesize Checker & \normalfont\footnotesize Input & Mode \\
+\midrule
+\multicolumn{4}{@{}l}{\textit{Order four}\quad\texttt{verify/a4}}\\
+Deletion constants, \eqref{q11} & verify\_deletion.py & \textrm{embedded} & Q \\
+Frame, matching and angular bounds, \eqref{q19}, \eqref{q22}, \eqref{qK} & verify\_projection.py & \textrm{embedded polynomials} & Q \\
+Retained field, \S\ref{qgauss} & verify\_field.py & \textrm{embedded series} & Q \\
+Field, center and tail bounds, \eqref{q26}, \eqref{qJ}, \eqref{q28} & verify\_tail.py & verify\_upper.py\textrm{ and constants} & I, Q \\
+Knots, bins and polygons, \S\ref{qdata} & verify\_prices.py & mixed\_price.dat & I, Q \\
+Compact part of \eqref{q27} & verify\_compact.py, compact.cpp & \textrm{generated tables,} compact.hpp, planes.hpp & B \\
+Division regression & test\_division.cpp & outward.hpp\textrm{ and dyadic cases} & B \\
+\midrule
+\multicolumn{4}{@{}l}{\textit{Order two}\quad\texttt{verify/a2/core}}\\
+Split divisor, \eqref{div1}, \eqref{div2} & exchange.cpp & \textrm{embedded determinants} & I \\
+Entropy constants, \S\ref{aent} & entropy.py, verify\_information.py & \textrm{embedded inequalities} & I, Q \\
+Path rows and endpoints, \eqref{aP7}, \eqref{aP8} & path\_rows.py, promote.cpp & promote.inc \textrm{(58 entries and knot arrays)} & I \\
+Path charges, \S\ref{acost} & traffic.py, path\_price.cpp & promote.inc, medium.py\textrm{ and cut bounds} & I \\
+Log supports, \eqref{aS} & verify\_transport.py, medium.py & \textrm{internal lists matched to} lower.inc & I, Q \\
+Frame and quadrature identities, profile ranges & algebra.py, profiles.hpp & \textrm{embedded polynomials,} profiles.dat & I, Q, B \\
+Active rows, \eqref{a31} & small.cpp, site.cpp & profiles.dat, pilot.hpp, quad.hpp & B \\
+Active edges, \eqref{a34} & active.cpp & profiles.dat, dual.hpp & B \\
+Mixed edges, \eqref{a35} & mixed.cpp & profiles.dat, profile.hpp, lower.inc, mixed\_dual.hpp & B \\
+Passive edges, \eqref{a13} & passive.cpp & profile.hpp, lower.inc, contact.hpp & B \\
+\bottomrule
+\end{tabular}
+\end{center}
 
 \paragraph{Quartics.}
-The arithmetic of Sections~\ref{qdata}--\ref{qtree} proves the compact
-part of \eqref{q27}. The input consists of the movement table and twenty
-shape weights. Integer calculations regenerate the field and center
-bounds. The subdivision checks all \(592\) motion pairs, starting each
-with \(400\) ordered pairs of shape labels. Separate tests check the
-algebraic bounds for the deletion estimate, the frame, matching and
-projection estimates, the retained Gaussian correction and the scalar
-bounds in the three limiting regions. The additional transport and
-cut tests in the distribution are auxiliary. Their movement thresholds
+Integer calculations regenerate the field and center bounds from
+the movement table and twenty shape weights. For \eqref{q27} the
+subdivision in Sections~\ref{qdata}--\ref{qtree} checks \(592\)
+motion pairs, each with \(400\) ordered shape pairs. The auxiliary
+integer transport and cut tests in \file{verify\_upper.py} and
+\file{verify\_cut.py} use embedded inputs. Their movement thresholds
 are unnecessary for the proof.
 
 \paragraph{Quadratics.}
@@ -216,10 +279,15 @@ Sections~\ref{agauss} and \ref{aedges} specify the row and edge covers.
 The two ranges for the Gaussian estimates meet at \(m=.001\).
 The positive integration rule in the upper range is composite
 five-point Gauss--Legendre quadrature. Its algebraic identities and
-the bounds on its nodes and weights are checked separately. A
-degree-six Laguerre identity checked by the driver is auxiliary.
-Finite examples of map probabilities, conditional entropies and
-cofactors check the conventions used in the analytic arguments.
+the bounds on its nodes and weights are checked separately.
+The driver \file{a2/verify.py} checks the variance minorant with
+rational coefficients and matches the support lists. Its degree-six
+Laguerre identity is auxiliary. The rational examples in
+\file{mapcheck.py}, \file{verify\_information.py} and \file{residual.py}
+test probability and cofactor conventions on finite laws. Likewise
+\file{arithmetic.py} compares \file{numeric.cpp} with rational bounds
+at specific arguments. The general rounding estimates are proved in
+Section~\ref{aarith}.
 
 The following counts describe the quadratic subdivision. Each total
 includes the boxes excluded by geometric constraints. For example,
@@ -251,10 +319,21 @@ mathematical proofs. The programs neither formalize these implications
 nor verify the external premises of Corollary~\ref{cubic}.
 
 \section*{Author contributions and use of AI}
+\begingroup
+\hyphenpenalty=10000
 Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. An AI assistant (Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.
+\par\endgroup
 
 \begin{thebibliography}{99}
 \small\raggedright
+\bibitem{AR} N.~Anari and A.~Rezaei, A tight analysis of Bethe
+approximation for permanent, \emph{SIAM J. Comput.} \textbf{54}
+(2025), no.~4, FOCS19-81--FOCS19-101. \doi{10.1137/19M1306142}.
+
+\bibitem{CLL} E.~A.~Carlen, E.~H.~Lieb and M.~Loss, An inequality
+of Hadamard type for permanents, \emph{Methods Appl. Anal.}
+\textbf{13} (2006), no.~1, 1--18. \doi{10.4310/MAA.2006.v13.n1.a1}.
+
 \bibitem{Kun} D.~Kunisky, Lieb's permanental dominance conjecture for
 immanants, preprint (2026).
 \href{https://hexagonmath.org/2612.02081}{Hexagon 2612.02081}.
@@ -275,9 +354,18 @@ determinant theorem, \emph{Bull. Amer. Math. Soc.} \textbf{69}
 \bibitem{MN} M.~Marcus and M.~Newman, Inequalities for the permanent
 function, \emph{Ann. of Math.} (2) \textbf{75} (1962), no.~1, 47--62.
 
+\bibitem{Neuberger} J.~W.~Neuberger, Norm of symmetric product compared
+with norm of tensor product, \emph{Linear Multilinear Algebra}
+\textbf{2} (1974), no.~2, 115--121. \doi{10.1080/03081087408817047}.
+
 \bibitem{Pate} T.~H.~Pate, Inequalities relating groups of diagonal
 products in a Gram matrix, \emph{Linear Multilinear Algebra}
 \textbf{11} (1982), no.~1, 1--17.
+
+\bibitem{Pate08} T.~H.~Pate, A generalized Neuberger identity for the
+inner product of symmetric products of tensors,
+\emph{Linear Multilinear Algebra} \textbf{56} (2008), no.~5, 555--563.
+\doi{10.1080/03081080701451161}.
 
 \bibitem{Solv} Q.~Peng and P.~Wu, Lieb's permanental dominance
 conjecture for all solvable subgroups of symmetric groups, preprint
@@ -289,7 +377,7 @@ reductions for Lieb's permanental dominance conjecture, preprint
 
 \bibitem{Natural} Q.~Peng and P.~Wu, Permanental dominance for all
 irreducible characters of the symmetric and alternating groups,
-preprint (2026). \zdoi{25154940}.
+preprint (2026). \zdoi{25150859}.
 
 \bibitem{PetSix} S.~Petkov, Complete unconditional resolution of Marcus's
 block-permanent conjecture at order six via a three-channel multi-bend
@@ -300,6 +388,10 @@ preprint (2026). \href{https://hexagonmath.org/2612.01617}{Hexagon 2612.01617}.
 inequality for all block counts with diagonal blocks of size at least
 three, and an all-rank generalization of Chollet's conjecture, preprint
 (2026). \href{https://hexagonmath.org/2612.01991}{Hexagon 2612.01991}.
+
+\bibitem{Radhakrishnan} J.~Radhakrishnan, An entropy proof of Bregman's
+theorem, \emph{J. Combin. Theory Ser. A} \textbf{77} (1997), no.~1,
+161--164. \doi{10.1006/jcta.1996.2727}.
 
 \bibitem{Sra} S.~Sra, Lieb's permanental dominance conjecture for ordinary
 immanants, preprint (2026). \absref{2612.21528}.
@@ -313,7 +405,7 @@ EMS Press, Berlin, 2022, 501--516. \doi{10.4171/90-2/48}.
 
 \bibitem{Prim} P.~Wu and Q.~Peng, All-character permanental dominance
 for every non-giant primitive permutation group, preprint (2026).
-\zdoi{25216263}.
+\zdoi{25154940}.
 
 \bibitem{Master} P.~Wu and Q.~Peng, Reducing Lieb's permanental dominance
 conjecture to signed block permanents of orders two, three and four,
@@ -321,7 +413,7 @@ preprint (2026). \zdoi{25216165}.
 
 \bibitem{Tops} P.~Wu and Q.~Peng, Unconditional permanental dominance
 for imprimitive groups with non-giant primitive tops, preprint (2026).
-\zdoi{25150859}.
+\zdoi{25216263}.
 
 \bibitem{Zhang} T.~Zhang, A solution to Chollet's permanent conjecture,
 preprint (2026). \absref{2612.07595}.

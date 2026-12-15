@@ -4,7 +4,7 @@
   "publication_type": "preprint",
   "publication_date": "2026-12-16",
   "publisher": "Zenodo",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "language": "eng",
   "creators": [
     {
@@ -18,7 +18,7 @@
       "affiliations": []
     }
   ],
-  "description": "<p>Let A be a complex Hermitian positive semidefinite matrix partitioned into square blocks of common order two or four. The permanent of A dominates the permanent of the matrix whose entries are the absolute values of the individual block permanents. This implies the signed block inequality for every number of blocks, with no restriction on Gram dimension or on correlations within the blocks. For order two and positive diagonal entries, equality in either comparison with the full permanent holds exactly when all off-diagonal blocks vanish.</p><p>The proof represents block permanents by inner products of split forms in Gaussian space. In degree four a uniform estimate for deletion ratios controls a comparison between a matching sum and a Gaussian bound on complementary sublists. In degree two a single covariance controls the integrals left by every matching. Entropy estimates and finite interval inequalities complete both comparisons. Combined with earlier packet inequalities and the subgroup reduction under its stated hypotheses, these theorems remove two of the remaining small-order block obstacles to Marcus’s and Lieb’s permanental inequalities.</p>",
+  "description": "<p>Let A be a complex Hermitian positive semidefinite matrix partitioned into square blocks of common order two or four. The permanent of A dominates the permanent of the matrix whose entries are the absolute values of the individual block permanents. This implies the signed block inequality for every number of blocks, with no restriction on Gram dimension or on correlations within the blocks. For order two and positive diagonal entries, equality in either comparison with the full permanent holds exactly when all off-diagonal blocks vanish.</p><p>The proof represents block permanents by inner products of split forms in Gaussian space. In degree four we bound deletion ratios uniformly over all restrictions of a hypothetical shortest failure. This lets us compare a matching sum with a Gaussian estimate on complementary sublists. In degree two a single covariance controls the integrals left by every matching. Entropy estimates and finite interval inequalities complete both comparisons. The paper also gives a consequence for signed block permanents and, under the hypotheses of an earlier reduction, for permanental dominance of subgroup characters.</p>",
   "keywords": [
     "Marcus block-permanent conjecture",
     "Lieb's permanental dominance conjecture",
@@ -38,6 +38,11 @@
       "identifier": "10.5281/zenodo.25216165",
       "relation": "references",
       "scheme": "doi"
+    },
+    {
+      "identifier": "https://github.com/zxcipo753/block-permanent-dominance-orders-two-four",
+      "relation": "issupplementto",
+      "scheme": "url"
     }
   ]
 }

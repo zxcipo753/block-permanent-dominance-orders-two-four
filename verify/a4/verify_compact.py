@@ -16,9 +16,12 @@ def verify():
     with TemporaryDirectory() as folder:
         executable = Path(folder)/'compact'
         tables = Path(folder)/'tables'
-        command = [os.environ.get('CXX','c++'),'-O3','-std=c++17','-pthread','-ffp-contract=off',
-                   '-fno-fast-math','-Wall','-Wextra','-Werror',str(ROOT/'compact.cpp'),'-o',str(executable)]
-        run(command,check=True)
+        flags = [os.environ.get('CXX','c++'),'-O3','-std=c++17','-pthread','-ffp-contract=off',
+                 '-fno-fast-math','-Wall','-Wextra','-Werror']
+        regression = Path(folder)/'test_division'
+        run([*flags,ROOT/'test_division.cpp','-o',regression],check=True)
+        run([regression],check=True)
+        run([*flags,ROOT/'compact.cpp','-o',executable],check=True)
         with tables.open('w') as stream,redirect_stdout(stream):
             emit(True)
         print('PASS integer tables: 35 knots, 20 shape bins, 321 polygon nodes',flush=True)
