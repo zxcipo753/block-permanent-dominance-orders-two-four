@@ -95,3 +95,9 @@ The [SHA-256 manifest](verify/SHA256SUMS) covers the wrapper, both verification 
 shasum -a 256 verify/SHA256SUMS
 (cd verify && shasum -a 256 -c SHA256SUMS)
 ```
+
+### Lean 4 formalization (`BlockPermOrdersTwoFourLean_M62_4K.tar.gz`)
+
+Version `1.2.0` adds the quadruple-kernel-verified Lean 4 (`v4.35.0`, Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`) formalization (`430` reachable `.lean` files, `115,303` lines, `2,945` public theorems, `0 sorry`, `0 admit`, `0` custom axioms, `0 native_decide`, standard axioms `[propext, Classical.choice, Quot.sound]` only; native `rfl` specification gates in `SpecGate.lean` and `BridgeSpecGate.lean`; `lake build --wfail`, `leanchecker`, `leanchecker-paranoid`, and `nanoda_bin` all passing on `958` exported target constants).
+
+Unconditionally proved in Lean 4 are `Theorem11 ↔ highRankQuadratic ∧ highRankQuartic` (`frame_reduction`), `Theorem11 → Corollary12` (`corollary_of_main`, retaining explicit interfaces for the two cited companion reductions), all non-compact Section 3 analytic proofs, the Section 4 small-contact active–active regime `v > 2.5` (`active_edge_small_contact`), and `16` standalone Section 4 analytic bridge theorems across `9` modules (verified in the 4-kernel export closure, not yet wired end-to-end into `highRankQuadratic`). Theorem 1.1 is assembled conditionally (`Theorem11_of_covers_and_glue`) modulo `QuarticCompactCover` (externally backed by `verify/a4/compact.cpp`), `QuadraticFiniteCovers` (externally backed by the 7 `verify/a2/` covers), and the residual non-finite `QuadraticMat2Glue` interface (which does not assume `ActiveEdgeInequality`, `MixedEdgeInequality`, or `PassiveEdgeInequality`). See Section 5 of `main.pdf` and `sources_sha256_m62.txt` for exact scope and checksums.

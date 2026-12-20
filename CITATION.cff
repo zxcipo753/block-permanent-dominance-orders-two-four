@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "Please cite the mathematical manuscript using the preferred citation below."
 title: "Permanents of block permanents in orders two and four"
-version: "1.1.0"
-date-released: 2026-12-16
+version: "1.2.0"
+date-released: 2026-12-20
 repository-code: "https://github.com/zxcipo753/block-permanent-dominance-orders-two-four"
 identifiers:
   - type: doi

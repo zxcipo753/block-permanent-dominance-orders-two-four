@@ -2,9 +2,9 @@
   "title": "Permanents of block permanents in orders two and four",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "publication_date": "2026-12-16",
+  "publication_date": "2026-12-20",
   "publisher": "Zenodo",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "language": "eng",
   "creators": [
     {
@@ -18,7 +18,7 @@
       "affiliations": []
     }
   ],
-  "description": "<p>Let A be a complex Hermitian positive semidefinite matrix partitioned into square blocks of common order two or four. The permanent of A dominates the permanent of the matrix whose entries are the absolute values of the individual block permanents. This implies the signed block inequality for every number of blocks, with no restriction on Gram dimension or on correlations within the blocks. For order two and positive diagonal entries, equality in either comparison with the full permanent holds exactly when all off-diagonal blocks vanish.</p><p>The proof represents block permanents by inner products of split forms in Gaussian space. In degree four we bound deletion ratios uniformly over all restrictions of a hypothetical shortest failure. This lets us compare a matching sum with a Gaussian estimate on complementary sublists. In degree two a single covariance controls the integrals left by every matching. Entropy estimates and finite interval inequalities complete both comparisons. The paper also gives a consequence for signed block permanents and, under the hypotheses of an earlier reduction, for permanental dominance of subgroup characters.</p>",
+  "description": "<p>Let A be a complex Hermitian positive semidefinite matrix partitioned into square blocks of common order two or four. The permanent of A dominates the permanent of the matrix whose entries are the absolute values of the individual block permanents. This implies the signed block inequality for every number of blocks, with no restriction on Gram dimension or on correlations within the blocks. For order two and positive diagonal entries, equality in either comparison with the full permanent holds exactly when all off-diagonal blocks vanish.</p><p>The proof represents block permanents by inner products of split forms in Gaussian space. In degree four we bound deletion ratios uniformly over all restrictions of a hypothetical shortest failure. This lets us compare a matching sum with a Gaussian estimate on complementary sublists. In degree two a single covariance controls the integrals left by every matching. Entropy estimates and finite interval inequalities complete both comparisons. The paper also gives a consequence for signed block permanents and, under the hypotheses of an earlier reduction, for permanental dominance of subgroup characters.</p><p><strong>Lean 4 formalization (BlockPermOrdersTwoFourLean).</strong> This release accompanies the manuscript and C++/Python verification suites with a quadruple-kernel-verified Lean 4 (v4.35.0, Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679) formalization spanning 430 reachable .lean files (115,303 lines; 2,945 public theorems, 3,272 total) with zero sorry, zero admit, zero custom axioms, and zero native_decide, relying strictly on the three standard Lean axioms [propext, Classical.choice, Quot.sound]. Native rfl specification gates (SpecGate.lean and BridgeSpecGate.lean) definitionally lock Theorem 1.1, Corollary 1.2, and all conditional assembly interfaces, and the exported closure of 958 target constants passes all four independent checkers (lake build --wfail, leanchecker, leanchecker-paranoid, and the independent Rust kernel nanoda_bin). Verified scope boundary: Theorem 1.1 is proved conditionally in Lean 4 (Theorem11_of_covers_and_glue : QuarticCompactCover -> QuadraticFiniteCovers -> QuadraticMat2Glue -> BlockPerm.Theorem11) rather than unconditionally. Unconditionally proved in Lean 4 are the complete global frame reduction Theorem11 <-> highRankQuadratic and highRankQuartic (all small-rank, sparse, thin-spectral, and equality reductions), Theorem11 -> Corollary12 (retaining explicit interfaces for the two cited companion reductions), all non-compact Section 3 (order four) analytic proofs, the Section 4 (order two) small-contact active-active regime v > 2.5 (active_edge_small_contact), and 16 standalone Section 4 analytic bridge theorems across 9 modules (verified in the 4-kernel export closure, not yet wired end-to-end into highRankQuadratic). Explicitly isolated boundaries are: QuarticCompactCover (matrix-level compact-regime (q27) obligation, externally backed by the 69,113,848-leaf binary64 C++ cover verify/a4/compact.cpp), QuadraticFiniteCovers (mathematical target specifications backed externally by the 7 verify/a2/ C++ covers totaling 2,632,672 terminal leaves and companion tables, not replayed inside Lean), and the strictly separate residual non-finite Mat 2 b matrix-level instantiation QuadraticMat2Glue (parameterized over certified profile tables ProfileTableValid and dispatching ActiveEdgeInequality, MixedEdgeInequality, and PassiveEdgeInequality inside Lean from QuadraticFiniteCovers and active_edge_small_contact without assuming them).</p>",
   "keywords": [
     "Marcus block-permanent conjecture",
     "Lieb's permanental dominance conjecture",
@@ -26,7 +26,8 @@
     "generalized matrix functions",
     "Bargmann–Fock space",
     "entropy",
-    "matchings"
+    "matchings",
+    "Lean 4 formalization"
   ],
   "related_identifiers": [
     {
